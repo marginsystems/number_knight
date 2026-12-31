@@ -679,6 +679,13 @@
     return Number(localStorage.getItem("number-knight-last-level") || 0);
   }
 
+  // On a phone the hint stands above the towers: they fill the height it leaves, so the lowest floor is on the screen
+  function fitTowers() {
+    const top = c.parentNode.getBoundingClientRect().top + d.scrollingElement.scrollTop;
+    c.style.minHeight = `calc(100dvh - ${Math.max(0, top)}px)`;
+  }
+  addEventListener("resize", fitTowers);
+
   function goToLevel(levelIndex) {
     b.classList.remove("walking");
     currentLevelIndex = levelIndex;
@@ -694,6 +701,7 @@
 
     generateLevel(decodeLevel(levelsToUse[levelIndex]));
     d.scrollingElement.scrollTo(0, 0);
+    fitTowers();
   }
 
   b.onkeydown = (e) => {
